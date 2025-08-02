@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>EVALUACION MENTORIA DE REFUERZO I</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f9fafb;
+      color: #111827;
+      padding: 20px;
+      max-width: 800px;
+      margin: auto;
+    }
+    h1 {
+      color: #1e3a8a;
+    }
+    .question {
+      margin-bottom: 20px;
+      background: #ffffff;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    button {
+      display: block;
+      margin: 8px 0;
+      padding: 10px;
+      width: 100%;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    .correct {
+      background-color: #d1fae5;
+      color: #065f46;
+    }
+    .incorrect {
+      background-color: #fee2e2;
+      color: #991b1b;
+    }
+    .disabled {
+      pointer-events: none;
+    }
+    #finalMessage {
+      font-weight: bold;
+      font-size: 18px;
+      background-color: #e0f2fe;
+      padding: 15px;
+      margin-top: 30px;
+      border-left: 5px solid #0284c7;
+      border-radius: 8px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>EVALUACION MENTORIA DE REFUERZO I</h1>
+  <p>Gracias por su confianza y participación. ¡Felicitaciones por todo lo aprendido durante la mentoría!</p>
+
+  <div id="quiz"></div>
+
+  <div id="finalMessage"></div>
+
+  <script>
+    const questions = [
+      // LINKEDIN (6)
+      { q: "¿Cuál es el objetivo principal de LinkedIn?", a: "Conectar profesionales para oportunidades laborales.", o: ["Jugar en línea.", "Buscar recetas.", "Comprar ropa.", "Conectar profesionales para oportunidades laborales."] },
+      { q: "¿Qué contenido es más efectivo en LinkedIn?", a: "Contenido profesional y de valor.", o: ["Memes virales.", "Noticias amarillistas.", "Contenido profesional y de valor.", "Videos de entretenimiento."] },
+      { q: "¿Cuál es una buena práctica para mejorar tu perfil en LinkedIn?", a: "Tener una foto profesional y un buen titular.", o: ["Usar un apodo gracioso.", "Ocultar tu experiencia.", "Tener una foto profesional y un buen titular.", "Escribir en mayúsculas."] },
+      { q: "¿Qué sección de LinkedIn permite mostrar recomendaciones de otros?", a: "Recomendaciones.", o: ["Logros.", "Privacidad.", "Intereses.", "Recomendaciones."] },
+      { q: "¿Cuál es el límite de caracteres del titular de LinkedIn?", a: "120 caracteres.", o: ["80 caracteres.", "250 caracteres.", "120 caracteres.", "300 caracteres."] },
+      { q: "¿Qué puedes hacer en LinkedIn además de buscar empleo?", a: "Establecer redes y compartir conocimientos.", o: ["Hacer compras.", "Leer novelas.", "Establecer redes y compartir conocimientos.", "Ver películas."] },
+
+      // GOOGLE CALENDAR (6)
+      { q: "¿Para qué sirve Google Calendar?", a: "Organizar eventos, tareas y recordatorios.", o: ["Editar fotos.", "Organizar eventos, tareas y recordatorios.", "Ver series.", "Crear encuestas."] },
+      { q: "¿Qué permite hacer una notificación en Google Calendar?", a: "Recordar un evento antes de que ocurra.", o: ["Eliminar un evento automáticamente.", "Enviar mensajes en WhatsApp.", "Publicar en redes.", "Recordar un evento antes de que ocurra."] },
+      { q: "¿Qué necesitas para compartir un evento en Google Calendar?", a: "Agregar el correo electrónico del invitado.", o: ["Una cuenta bancaria.", "Agregar el correo electrónico del invitado.", "Tener Instagram.", "Pagar una suscripción."] },
+      { q: "¿Cómo puedes visualizar diferentes calendarios a la vez?", a: "Activando varios calendarios en el panel izquierdo.", o: ["Creando un nuevo calendario por día.", "Activando varios calendarios en el panel izquierdo.", "Descargando extensiones.", "Usando otro navegador."] },
+      { q: "¿Cuál es la ventaja de usar colores en Google Calendar?", a: "Organizar visualmente tus eventos.", o: ["Cambiar el fondo del navegador.", "Mejorar el diseño de documentos.", "Organizar visualmente tus eventos.", "Enviar alertas."] },
+      { q: "¿Qué es una vista 'Agenda' en Google Calendar?", a: "Una lista de eventos por día.", o: ["Una lista de contactos.", "Una tabla de horarios de clases.", "Una vista de contactos sincronizados.", "Una lista de eventos por día."] },
+
+      // NOTION (6)
+      { q: "¿Qué es Notion?", a: "Una herramienta de organización y productividad.", o: ["Una app de edición de video.", "Una red social.", "Una herramienta de organización y productividad.", "Un lector de noticias."] },
+      { q: "¿Qué puedes crear en Notion?", a: "Páginas, bases de datos y listas.", o: ["Solamente imágenes.", "Códigos QR.", "Páginas, bases de datos y listas.", "GIFs animados."] },
+      { q: "¿Qué es una 'plantilla' en Notion?", a: "Un diseño preestablecido para empezar a trabajar.", o: ["Un archivo de texto.", "Una base de datos externa.", "Un diseño preestablecido para empezar a trabajar.", "Un comentario anclado."] },
+      { q: "¿Qué ventaja tiene usar Notion en equipo?", a: "Colaborar en tiempo real.", o: ["Ver películas juntos.", "Colaborar en tiempo real.", "Crear memes.", "Enviar correos automáticos."] },
+      { q: "¿Qué es una base de datos en Notion?", a: "Una colección estructurada de información.", o: ["Un historial de navegación.", "Un grupo de archivos PDF.", "Una lista de contactos de WhatsApp.", "Una colección estructurada de información."] },
+      { q: "¿Qué tipo de contenido se puede incrustar en Notion?", a: "Videos, PDFs, enlaces y más.", o: ["Solo textos simples.", "Solo emojis.", "Videos, PDFs, enlaces y más.", "Juegos de navegador."] },
+
+      // ZAPIER (2)
+      { q: "¿Qué permite la integración entre Zapier, Notion y Google Calendar?", a: "Automatizar la creación de eventos y tareas.", o: ["Crear cuentas nuevas.", "Automatizar la creación de eventos y tareas.", "Enviar mensajes masivos.", "Eliminar datos antiguos."] },
+      { q: "¿Qué es un 'Zap' en Zapier?", a: "Una automatización entre dos o más apps.", o: ["Un botón mágico.", "Un acceso directo.", "Una automatización entre dos o más apps.", "Un archivo comprimido."] }
+    ];
+
+    const quizContainer = document.getElementById("quiz");
+    let correctAnswers = 0;
+    let answered = 0;
+
+    questions.forEach((q, i) => {
+      const div = document.createElement("div");
+      div.className = "question";
+      const shuffled = [...q.o].sort(() => Math.random() - 0.5);
+      div.innerHTML = `<p><strong>${i + 1}. ${q.q}</strong></p>`;
+      shuffled.forEach(opt => {
+        const btn = document.createElement("button");
+        btn.textContent = opt;
+        btn.onclick = () => {
+          if (btn.classList.contains("disabled")) return;
+          const buttons = div.querySelectorAll("button");
+          buttons.forEach(b => {
+            b.classList.add("disabled");
+            if (b.textContent === q.a) {
+              b.classList.add("correct");
+              if (btn === b) correctAnswers++;
+            } else if (b === btn) {
+              b.classList.add("incorrect");
+            }
+          });
+          answered++;
+          if (answered === questions.length) {
+            const nota = Math.round((correctAnswers / questions.length) * 100);
+            const mensaje = `¡Has completado la evaluación! Obtuviste una nota de ${nota}%. Gracias por tu participación y dedicación. ¡Estamos orgullosas de ti!`;
+            document.getElementById("finalMessage").style.display = "block";
+            document.getElementById("finalMessage").textContent = mensaje;
+          }
+        };
+        div.appendChild(btn);
+      });
+      quizContainer.appendChild(div);
+    });
+  </script>
+</body>
+</html>
